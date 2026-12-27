@@ -34,7 +34,7 @@ Cloudflare 대시보드 → Workers & Pages → Create → **Import a repository
 |---|---|
 | `NEXT_PUBLIC_SITE_NAME` | 매장 이름 (없으면 `스피드 통신`) |
 | `NEXT_PUBLIC_CONTACT_PHONE` | 매장 전화번호. 없으면 전화 문의 버튼과 "전화 주세요" 안내가 숨겨집니다 |
-| `NEXT_PUBLIC_SITE_URL` | 사이트 주소 (`https://`부터, 끝의 `/` 없이). **검색 노출과 링크 공유 미리보기에 필요합니다.** 없으면 대표 주소·공유 이미지가 빠지고 sitemap이 비어 있습니다. 도메인을 바꾸면 이 값도 바꾸고 다시 빌드하세요 |
+| `NEXT_PUBLIC_SITE_URL` | 선택. 대표 주소·공유 이미지·sitemap에는 접속한 주소가 자동으로 들어가므로 비워 두면 됩니다. 도메인을 연결한 뒤 `workers.dev` 주소로 들어와도 도메인을 대표 주소로 고정하고 싶을 때만 넣으세요 (`https://`부터, 끝의 `/` 없이) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile 사이트 키 (아래 5번) |
 
 **Secrets** (실행 중 서버가 쓰는 값. 설정 페이지 **맨 위 "런타임 변수 및 시크릿"** → "+ 변수 추가", 유형 **비밀**.

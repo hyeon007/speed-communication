@@ -1,4 +1,4 @@
-// Worker entry point: the OpenNext site plus a scheduled job that re-sends consultation
+// Worker entry point: the OpenNext site with its public address filled in, plus a scheduled job that re-sends consultation
 // emails which failed the first time.
 
 // The file only exists after `opennextjs-cloudflare build`, so ts-expect-error would fail once built.
@@ -8,6 +8,7 @@ import { default as site } from './.open-next/worker.js';
 import { resendPendingLeads, type LeadQueueKv } from './src/lib/lead-backup.ts';
 import { sendLeadEmail } from './src/lib/lead-mail.ts';
 import { siteConfig } from './src/lib/site-config.ts';
+import { fillSiteOrigin } from './src/lib/site-origin.ts';
 
 type Env = {
   LEADS: LeadQueueKv;
@@ -17,7 +18,9 @@ type Env = {
 };
 
 const worker = {
-  fetch: site.fetch,
+  async fetch(request: Request, env: Env, ctx: unknown): Promise<Response> {
+    return fillSiteOrigin(request, await site.fetch(request, env, ctx));
+  },
 
   async scheduled(_controller: unknown, env: Env) {
     const result = await resendPendingLeads(env.LEADS, (lead, receivedAt) =>

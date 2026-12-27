@@ -30,7 +30,7 @@ const notoSerifKr = Noto_Serif_KR({
 export const metadata: Metadata = {
   title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
   formatDetection: { email: false, address: false, telephone: false },
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(siteUrl),
 };
 
 export default function RootLayout({
