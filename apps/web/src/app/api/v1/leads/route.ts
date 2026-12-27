@@ -1,12 +1,9 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
-import { buildLeadEmail, validateLead, type Lead } from '@/lib/lead';
-import { saveLeadBackup, type EmailStatus, type LeadKv } from '@/lib/lead-backup';
+import { validateLead } from '@/lib/lead';
+import { saveLeadBackup, type LeadKv } from '@/lib/lead-backup';
+import { sendLeadEmail } from '@/lib/lead-mail';
 import { siteConfig } from '@/lib/site-config';
 import { verifyTurnstileToken } from '@/lib/turnstile';
-
-const RESEND_ENDPOINT = 'https://api.resend.com/emails';
-// Resend's shared sender works without a verified domain, but only delivers to the account owner's address.
-const DEFAULT_FROM = 'onboarding@resend.dev';
 
 const RECEIVED = { status: 'received', message: '상담 신청이 접수되었습니다.' };
 
@@ -14,43 +11,6 @@ function fallbackMessage(reason: string) {
   return siteConfig.contactPhone
     ? `${reason} ${siteConfig.contactPhone}로 전화 주시면 바로 안내드립니다.`
     : `${reason} 잠시 후 다시 시도해주세요.`;
-}
-
-async function sendLeadEmail(lead: Lead, receivedAt: Date): Promise<EmailStatus> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.LEAD_NOTIFY_EMAIL_TO;
-  if (!apiKey || !to) {
-    console.error('Lead email is not configured: RESEND_API_KEY and LEAD_NOTIFY_EMAIL_TO are required.');
-    return 'not_configured';
-  }
-
-  const email = buildLeadEmail(lead, siteConfig.name, receivedAt);
-  const from = process.env.LEAD_NOTIFY_EMAIL_FROM || DEFAULT_FROM;
-
-  try {
-    const response = await fetch(RESEND_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: `${siteConfig.name} <${from}>`,
-        to: to.split(',').map((address) => address.trim()),
-        subject: email.subject,
-        text: email.text,
-        html: email.html,
-      }),
-    });
-    if (!response.ok) {
-      console.error('Resend rejected the lead email.', response.status, await response.text());
-      return 'failed';
-    }
-    return 'sent';
-  } catch (error) {
-    console.error('Resend request failed.', error);
-    return 'failed';
-  }
 }
 
 function getLeadKv(): LeadKv | null {
@@ -92,13 +52,20 @@ export async function POST(request: Request) {
   }
 
   const receivedAt = new Date();
-  const emailStatus = await sendLeadEmail(result.lead, receivedAt);
+  const emailStatus = await sendLeadEmail(result.lead, receivedAt, {
+    apiKey: process.env.RESEND_API_KEY,
+    to: process.env.LEAD_NOTIFY_EMAIL_TO,
+    from: process.env.LEAD_NOTIFY_EMAIL_FROM,
+    siteName: siteConfig.name,
+  });
 
   // Back up every lead, including emailed ones, in case the email lands in spam.
+  let isBackedUp = false;
   const kv = getLeadKv();
   if (kv) {
     try {
       await saveLeadBackup(kv, result.lead, receivedAt, emailStatus);
+      isBackedUp = true;
     } catch (error) {
       console.error('Failed to back up lead to KV.', error);
     }
@@ -106,10 +73,10 @@ export async function POST(request: Request) {
     console.warn('LEADS KV binding is missing; lead was not backed up.');
   }
 
-  if (emailStatus === 'sent') {
+  // A backed-up lead whose email failed is retried by the scheduled job, so the customer is done.
+  if (emailStatus === 'sent' || isBackedUp) {
     return Response.json(RECEIVED, { status: 201 });
   }
-  // Without the email the owner won't notice the request promptly, so ask the customer to call.
   return Response.json(
     { message: fallbackMessage(emailStatus === 'not_configured' ? '상담 접수 시스템을 점검 중입니다.' : '상담 신청 전송에 실패했습니다.') },
     { status: emailStatus === 'not_configured' ? 503 : 502 },

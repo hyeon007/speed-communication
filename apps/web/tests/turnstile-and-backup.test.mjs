@@ -38,7 +38,7 @@ test('rejects missing or malformed tokens without calling Cloudflare', async () 
 
 test('backs up a lead with its email status and a 30-day expiry', async () => {
   const puts = [];
-  const kv = { put: async (key, value, options) => puts.push({ key, value: JSON.parse(value), options }) };
+  const kv = { put: async (key, value, options) => puts.push({ key, value: value.startsWith('{') ? JSON.parse(value) : value, options }) };
   const lead = { name: '홍길동', phone: '010-1234-5678', interestDevice: 'Galaxy S26', contactTime: '오후 7시' };
   const receivedAt = new Date('2026-10-27T10:00:00Z');
 
@@ -51,6 +51,8 @@ test('backs up a lead with its email status and a 30-day expiry', async () => {
       value: { ...lead, receivedAt: '2026-10-27T10:00:00.000Z', emailStatus: 'failed' },
       options: { expirationTtl: LEAD_BACKUP_TTL_DAYS * 86400 },
     },
+    // Unsent leads are also queued so the scheduled job can email them later.
+    { key: `pending:${key}`, value: key, options: { expirationTtl: LEAD_BACKUP_TTL_DAYS * 86400 } },
   ]);
   assert.equal(LEAD_BACKUP_TTL_DAYS, 30);
 });

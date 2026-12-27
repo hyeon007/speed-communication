@@ -14,7 +14,7 @@ export function HeroShowcase() {
         initial={reduceMotion ? false : { opacity: 0 }}
         animate={reduceMotion ? undefined : { opacity: 1 }}
         transition={reduceMotion ? undefined : { duration: 1, delay: 0.2 }}
-        className="text-xs tracking-[0.3em] uppercase text-[#c17f59]"
+        className="text-xs tracking-[0.3em] uppercase text-[#9a6347]"
       >
         SMARTPHONE CONSULTING EXPERIENCE
       </motion.p>
@@ -26,7 +26,7 @@ export function HeroShowcase() {
         className="mt-8 max-w-3xl font-serif text-4xl font-normal leading-[1.15] text-[#1a1a1a] md:text-6xl md:leading-[1.1]"
       >
         새 휴대폰, 나에게 맞는 조건으로
-        <span className="block mt-2 text-[#c17f59]">전문가가 직접 상담합니다.</span>
+        <span className="block mt-2 text-[#9a6347]">전문가가 직접 상담합니다.</span>
       </motion.h1>
 
       <motion.p

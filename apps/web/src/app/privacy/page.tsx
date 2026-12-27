@@ -1,11 +1,18 @@
 import { MotionItem, MotionSection, MotionStagger } from '@/components/motion-presets';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: '개인정보처리방침',
+  description: '상담 신청 시 수집하는 개인정보 항목과 이용 목적, 보관 기간을 안내합니다.',
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 pb-24 pt-12 md:px-12 md:pt-16">
       <MotionSection>
         <header>
-          <p className="text-xs font-light tracking-[0.3em] uppercase text-[#c17f59]">PRIVACY POLICY</p>
+          <p className="text-xs font-light tracking-[0.3em] uppercase text-[#9a6347]">PRIVACY POLICY</p>
           <h1 className="mt-6 font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">개인정보 처리방침</h1>
           <p className="mt-6 text-sm leading-7 text-[#5a5a5a]">시행일: 2026-10-27</p>
         </header>

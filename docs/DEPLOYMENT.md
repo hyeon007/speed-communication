@@ -34,7 +34,7 @@ Cloudflare 대시보드 → Workers & Pages → Create → **Import a repository
 |---|---|
 | `NEXT_PUBLIC_SITE_NAME` | 매장 이름 (없으면 `스피드 통신`) |
 | `NEXT_PUBLIC_CONTACT_PHONE` | 매장 전화번호. 없으면 전화 문의 버튼과 "전화 주세요" 안내가 숨겨집니다 |
-| `NEXT_PUBLIC_SITE_URL` | 사이트 주소 (sitemap·robots에 사용) |
+| `NEXT_PUBLIC_SITE_URL` | 사이트 주소 (`https://`부터, 끝의 `/` 없이). **검색 노출과 링크 공유 미리보기에 필요합니다.** 없으면 대표 주소·공유 이미지가 빠지고 sitemap이 비어 있습니다. 도메인을 바꾸면 이 값도 바꾸고 다시 빌드하세요 |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile 사이트 키 (아래 5번) |
 
 **Secrets** (실행 중 서버가 쓰는 값. 설정 페이지 **맨 위 "런타임 변수 및 시크릿"** → "+ 변수 추가", 유형 **비밀**.
@@ -47,7 +47,8 @@ Cloudflare 대시보드 → Workers & Pages → Create → **Import a repository
 | `LEAD_NOTIFY_EMAIL_FROM` | 선택. 도메인 인증 후 발신 주소 |
 | `TURNSTILE_SECRET_KEY` | Turnstile 비밀 키 (아래 5번) |
 
-메일 설정이 빠져 있거나 발송에 실패하면 고객에게 "전화 주세요" 안내를 보여줍니다.
+메일 발송에 실패해도 백업(아래 6번)이 저장되면 고객에게는 접수 완료로 안내하고, 15분마다 메일을 다시 보냅니다.
+백업까지 실패했을 때만 고객에게 오류를 보여줍니다.
 Turnstile 키가 없으면 봇 확인 없이 접수합니다(로그에 경고).
 **순서 주의:** 사이트 키(빌드 변수)를 넣고 다시 빌드해 폼에 위젯이 보이는 것을 확인한 **뒤에** 비밀 키를 넣으세요.
 비밀 키만 먼저 있으면 위젯 없는 폼에서 보낸 신청이 모두 403으로 거절됩니다.
@@ -70,6 +71,7 @@ Secret Key는 `TURNSTILE_SECRET_KEY`(Secret)에 넣습니다. 도메인을 바�
 
 메일이 안 왔거나 스팸함을 의심할 때: Cloudflare 대시보드 → Storage & Databases → **KV** → `LEADS` 네임스페이스에서
 `lead:<접수시각>:...` 항목을 열어 보면 됩니다. 각 항목의 `emailStatus`가 `sent`가 아니면 메일이 가지 않은 신청입니다.
+이런 신청은 `pending:lead:...` 항목으로도 표시되며, 예약 작업(`custom-worker.ts`, 15분 간격)이 메일을 다시 보내고 성공하면 표시를 지웁니다.
 무료 한도는 하루 쓰기 1,000건입니다.
 
 ## 배포 후 확인

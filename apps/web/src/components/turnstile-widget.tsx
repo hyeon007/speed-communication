@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Public site key, inlined at build time. When unset the widget renders nothing and
 // forms don't wait for a token (the server skips verification without a secret too).
@@ -14,6 +14,7 @@ type TurnstileApi = {
     options: {
       sitekey: string;
       language?: string;
+      theme?: 'light' | 'dark' | 'auto';
       callback: (token: string) => void;
       'expired-callback': () => void;
       'error-callback': () => void;
@@ -59,6 +60,8 @@ type TurnstileWidgetProps = {
 export function TurnstileWidget({ onTokenChange, resetKey, className }: TurnstileWidgetProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
+  const [hasFailed, setHasFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const onTokenChangeRef = useRef(onTokenChange);
 
   useEffect(() => {
@@ -80,12 +83,24 @@ export function TurnstileWidget({ onTokenChange, resetKey, className }: Turnstil
         widgetIdRef.current = turnstile.render(container, {
           sitekey: TURNSTILE_SITE_KEY,
           language: 'ko',
-          callback: (token) => onTokenChangeRef.current(token),
+          theme: 'light',
+          callback: (token) => {
+            setHasFailed(false);
+            onTokenChangeRef.current(token);
+          },
           'expired-callback': () => onTokenChangeRef.current(null),
-          'error-callback': () => onTokenChangeRef.current(null),
+          'error-callback': () => {
+            setHasFailed(true);
+            onTokenChangeRef.current(null);
+          },
         });
       })
-      .catch(() => onTokenChangeRef.current(null));
+      .catch(() => {
+        if (!cancelled) {
+          setHasFailed(true);
+          onTokenChangeRef.current(null);
+        }
+      });
 
     return () => {
       cancelled = true;
@@ -94,7 +109,7 @@ export function TurnstileWidget({ onTokenChange, resetKey, className }: Turnstil
       }
       widgetIdRef.current = null;
     };
-  }, []);
+  }, [attempt]);
 
   useEffect(() => {
     if (resetKey > 0 && widgetIdRef.current && window.turnstile) {
@@ -106,5 +121,24 @@ export function TurnstileWidget({ onTokenChange, resetKey, className }: Turnstil
   if (!TURNSTILE_SITE_KEY) {
     return null;
   }
-  return <div ref={containerRef} className={className} />;
+  return (
+    <div className={className}>
+      <div ref={containerRef} />
+      {hasFailed ? (
+        <p role="alert" className="mt-2 text-xs leading-5 text-rose-700">
+          자동 입력 방지 확인을 불러오지 못했습니다. 인터넷 연결이나 광고 차단 설정을 확인해주세요.{' '}
+          <button
+            type="button"
+            onClick={() => {
+              setHasFailed(false);
+              setAttempt((count) => count + 1);
+            }}
+            className="underline underline-offset-2"
+          >
+            다시 불러오기
+          </button>
+        </p>
+      ) : null}
+    </div>
+  );
 }

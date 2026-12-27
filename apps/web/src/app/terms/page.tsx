@@ -1,11 +1,18 @@
 import { MotionItem, MotionSection, MotionStagger } from '@/components/motion-presets';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: '이용약관',
+  description: '휴대폰 상담 안내 사이트의 이용약관입니다.',
+  path: '/terms',
+});
 
 export default function TermsPage() {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 pb-24 pt-12 md:px-12 md:pt-16">
       <MotionSection>
         <header>
-          <p className="text-xs font-light tracking-[0.3em] uppercase text-[#c17f59]">TERMS OF SERVICE</p>
+          <p className="text-xs font-light tracking-[0.3em] uppercase text-[#9a6347]">TERMS OF SERVICE</p>
           <h1 className="mt-6 font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">이용약관</h1>
           <p className="mt-6 text-sm leading-7 text-[#5a5a5a]">시행일: 2026-04-01</p>
         </header>

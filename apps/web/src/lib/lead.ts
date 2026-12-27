@@ -33,7 +33,7 @@ const CARRIERS: Record<PreferredCarrier, string> = {
   undecided: '미정',
 };
 
-const PHONE_PATTERN = /^01[0-9]-?\d{3,4}-?\d{4}$/;
+export const PHONE_PATTERN = /^01[0-9]-?\d{3,4}-?\d{4}$/;
 
 // Name of the hidden form field that humans never fill in.
 export const HONEYPOT_FIELD = 'website';

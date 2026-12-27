@@ -1,26 +1,28 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { ConsultCtaButton } from '@/components/consult-cta-button';
 import { MotionHoverCard, MotionImageReveal, MotionItem, MotionSection, MotionStagger } from '@/components/motion-presets';
 import { SupportPromoNote } from '@/components/support-promo-note';
 import { appleDevices, galaxyDevices, type Device } from '@/lib/device-catalog';
+import { pageMetadata } from '@/lib/seo';
 
-function shouldBypassImageOptimizer(imageUrl: string) {
-  return imageUrl.includes('img.us.news.samsung.com');
-}
+export const metadata = pageMetadata({
+  title: '기기 라인업',
+  description: 'iPhone과 Galaxy 최신 기종부터 통신사 전용 모델까지, 상담 가능한 기기를 확인하고 당일 조건을 문의하세요.',
+  path: '/devices',
+});
 
 type DeviceSectionProps = {
+  id: string;
   title: string;
   items: Device[];
   sectionClassName?: string;
   listClassName?: string;
 };
 
-function DeviceSection({ title, items, sectionClassName, listClassName }: DeviceSectionProps) {
+function DeviceSection({ id, title, items, sectionClassName, listClassName }: DeviceSectionProps) {
   return (
-    <section className={`mt-16 ${sectionClassName ?? ''}`.trim()}>
+    <section id={id} className={`mt-16 scroll-mt-32 ${sectionClassName ?? ''}`.trim()}>
       <h2 className="font-serif text-2xl font-normal text-[#1a1a1a] md:text-3xl">{title}</h2>
       <MotionStagger
         className={`mt-8 grid gap-8 md:grid-cols-2 md:gap-12 ${listClassName ?? ''}`.trim()}
@@ -36,16 +38,15 @@ function DeviceSection({ title, items, sectionClassName, listClassName }: Device
                     alt={device.name}
                     fill
                     sizes="(min-width: 768px) 45vw, 90vw"
-                    unoptimized={shouldBypassImageOptimizer(device.imageUrl)}
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </MotionImageReveal>
               ) : (
                 <div className="flex aspect-[16/10] items-center justify-center border border-[#e5e0d8] bg-[#f5f3f0] px-6 text-center">
-                  <p className="text-xs leading-6 text-[#8a8a8a]">이미지 준비 중</p>
+                  <p className="text-xs leading-6 text-[#6b6b6b]">이미지 준비 중</p>
                 </div>
               )}
-              <p className="mt-5 text-xs tracking-[0.15em] uppercase text-[#c17f59]">{device.highlight}</p>
+              <p className="mt-5 text-xs tracking-[0.15em] uppercase text-[#9a6347]">{device.highlight}</p>
               <h3 className="mt-2 font-serif text-2xl font-normal text-[#1a1a1a]">{device.name}</h3>
               <p className="mt-4 text-sm leading-7 text-[#5a5a5a]">
                 {device.description ?? '색상과 용량, 개통 가능 여부를 확인한 뒤 고객님의 가입 조건에 맞춰 상담 안내드립니다.'}
@@ -53,7 +54,7 @@ function DeviceSection({ title, items, sectionClassName, listClassName }: Device
               {device.colors?.length || device.storageOptions?.length ? (
                 <div className="mt-4 flex flex-wrap gap-2">
                   {[...(device.colors ?? []), ...(device.storageOptions ?? [])].map((option) => (
-                    <span key={option} className="rounded-full border border-[#e5e0d8] px-3 py-1 text-[11px] text-[#5a5a5a]">
+                    <span key={option} className="rounded-full border border-[#e5e0d8] px-3 py-1 text-xs text-[#5a5a5a]">
                       {option}
                     </span>
                   ))}
@@ -62,7 +63,7 @@ function DeviceSection({ title, items, sectionClassName, listClassName }: Device
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <ConsultCtaButton
                   interestDevice={device.name}
-                  className="inline-flex bg-[#c17f59] px-6 py-3 text-xs tracking-[0.15em] uppercase text-[#faf9f7] transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#9a6347]"
+                  className="inline-flex bg-[#9a6347] px-6 py-3 text-xs tracking-[0.15em] uppercase text-[#faf9f7] transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#7d4f38]"
                 >
                   당일 조건 상담하기
                 </ConsultCtaButton>
@@ -83,17 +84,21 @@ export default function DevicesPage() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pb-24 pt-12 md:px-12 md:pt-16">
       <MotionSection className="max-w-3xl">
-        <p className="text-xs font-light tracking-[0.3em] uppercase text-[#c17f59]">DEVICE LINEUP</p>
+        <p className="text-xs font-light tracking-[0.3em] uppercase text-[#9a6347]">DEVICE LINEUP</p>
         <h1 className="mt-6 font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">기기 라인업</h1>
         <p className="mt-6 text-sm leading-7 text-[#5a5a5a]">
           기기 정보는 확인된 내용으로 안내하고, 출고가·지원금·개통 조건은 고객님의 가입 상황을 확인한 뒤 당일 정책 기준으로 상담해 드립니다.
         </p>
         <SupportPromoNote variant="banner" className="max-w-3xl" />
+        <div className="mt-6 flex gap-6 text-sm text-[#9a6347] underline underline-offset-4 md:hidden">
+          <a href="#iphone">iPhone 바로가기</a>
+          <a href="#galaxy">Galaxy 바로가기</a>
+        </div>
       </MotionSection>
 
       <div className="mt-16 grid gap-14 md:grid-cols-2 md:gap-16">
-        <DeviceSection title="Apple iPhone" items={appleDevices} sectionClassName="mt-0" listClassName="md:grid-cols-1" />
-        <DeviceSection title="Samsung Galaxy" items={galaxyDevices} sectionClassName="mt-0" listClassName="md:grid-cols-1" />
+        <DeviceSection id="iphone" title="Apple iPhone" items={appleDevices} sectionClassName="mt-0" listClassName="md:grid-cols-1" />
+        <DeviceSection id="galaxy" title="Samsung Galaxy" items={galaxyDevices} sectionClassName="mt-0" listClassName="md:grid-cols-1" />
       </div>
     </main>
   );

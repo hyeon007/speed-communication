@@ -1,4 +1,11 @@
 import { MotionHoverCard, MotionItem, MotionSection, MotionStagger } from '@/components/motion-presets';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: '자주 묻는 질문',
+  description: '상담 연락 시점, 번호이동과 기기변경, 알뜰폰, 가족결합 할인 등 자주 묻는 질문을 모았습니다.',
+  path: '/faq',
+});
 
 const faqs = [
   {
@@ -32,7 +39,7 @@ export default function FaqPage() {
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 pb-24 pt-12 md:px-12 md:pt-16">
       <MotionSection>
         <header>
-          <p className="text-xs font-light tracking-[0.3em] uppercase text-[#c17f59]">FREQUENTLY ASKED QUESTIONS</p>
+          <p className="text-xs font-light tracking-[0.3em] uppercase text-[#9a6347]">FREQUENTLY ASKED QUESTIONS</p>
           <h1 className="mt-6 font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">자주 묻는 질문</h1>
         </header>
       </MotionSection>

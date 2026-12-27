@@ -18,9 +18,11 @@ const ConsultModalContext = createContext<ConsultModalContextValue | null>(null)
 export function ConsultModalProvider({ children }: { children: ReactNode }) {
   const [isConsultModalOpen, setIsConsultModalOpen] = useState(false);
   const [defaultInterestDevice, setDefaultInterestDevice] = useState('');
+  const [openCount, setOpenCount] = useState(0);
 
   const openConsultModal = useCallback((options?: OpenConsultModalOptions) => {
     setDefaultInterestDevice(options?.interestDevice?.trim() ?? '');
+    setOpenCount((count) => count + 1);
     setIsConsultModalOpen(true);
   }, []);
 
@@ -39,6 +41,7 @@ export function ConsultModalProvider({ children }: { children: ReactNode }) {
       <ConsultModal
         isOpen={isConsultModalOpen}
         onCloseAction={closeConsultModal}
+        openCount={openCount}
         defaultInterestDevice={defaultInterestDevice}
       />
     </ConsultModalContext.Provider>
