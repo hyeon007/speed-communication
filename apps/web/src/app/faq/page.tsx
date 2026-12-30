@@ -1,4 +1,4 @@
-import { MotionHoverCard, MotionItem, MotionSection, MotionStagger } from '@/components/motion-presets';
+import { MotionItem, MotionSection, MotionStagger } from '@/components/motion-presets';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -10,27 +10,27 @@ export const metadata = pageMetadata({
 const faqs = [
   {
     q: '상담 신청 후 언제 연락 오나요?',
-    a: '기본적으로 접수 후 24시간 이내 연락드리며, 희망 시간대를 우선 반영합니다.',
+    a: '신청하신 뒤 24시간 안에 연락드립니다. 적어주신 연락 가능 시간을 먼저 봅니다.',
   },
   {
     q: '온라인 결제도 가능한가요?',
-    a: '현재는 결제 기능 없이 상담 후 안내 방식으로 진행합니다.',
+    a: '아니요. 사이트에서는 결제를 받지 않고, 상담으로만 안내드립니다.',
   },
   {
     q: '기기 변경과 번호이동 모두 가능한가요?',
-    a: '네, 기기 변경/번호이동/신규 가입 모두 상담 가능합니다.',
+    a: '네. 신규 가입도 상담해 드립니다. 아직 정하지 못하셨으면 신청할 때 ‘상담 후 결정’을 고르시면 됩니다.',
   },
   {
     q: '알뜰폰도 상담받을 수 있나요?',
-    a: '네, 통신 3사 요금제와 알뜰폰 요금제를 함께 비교해 사용 패턴에 맞는 쪽으로 안내드립니다.',
+    a: '네. 통신 3사 요금제와 나란히 놓고 어느 쪽이 맞는지 비교해 드립니다.',
   },
   {
     q: '가족 결합 할인도 같이 봐주나요?',
-    a: '가능합니다. 현재 회선과 결합 가능 여부를 확인해 절감 폭이 큰 시나리오를 제안합니다.',
+    a: '네. 지금 쓰시는 회선으로 결합이 되는지 확인하고, 할인이 더 큰 방법을 알려드립니다.',
   },
   {
     q: '가격과 지원금은 사이트에서 바로 확인할 수 있나요?',
-    a: '기기, 요금제, 가입 유형과 정책 적용 시점에 따라 달라집니다. 상담 신청을 남겨주시면 확인 후 당일 기준으로 안내드립니다.',
+    a: '사이트에는 적어두지 않았습니다. 기기와 요금제, 가입 유형에 따라 다르고 자주 바뀌기 때문입니다. 신청을 남겨주시면 그날 기준 금액을 알려드립니다.',
   },
 ];
 
@@ -39,18 +39,15 @@ export default function FaqPage() {
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 pb-24 pt-12 md:px-12 md:pt-16">
       <MotionSection>
         <header>
-          <p className="text-xs font-light tracking-[0.3em] uppercase text-[#9a6347]">FREQUENTLY ASKED QUESTIONS</p>
-          <h1 className="mt-6 font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">자주 묻는 질문</h1>
+          <h1 className="font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">자주 묻는 질문</h1>
         </header>
       </MotionSection>
 
       <MotionStagger className="mt-24 space-y-8" delayChildren={0.1}>
         {faqs.map((item) => (
-          <MotionItem key={item.q}>
-            <MotionHoverCard className="group border-t border-[#e5e0d8] pt-8 transition-shadow duration-500 hover:shadow-[0_10px_24px_rgba(26,26,26,0.05)]">
-              <h2 className="font-serif text-xl font-normal text-[#1a1a1a]">Q. {item.q}</h2>
-              <p className="mt-4 text-sm leading-7 text-[#5a5a5a]">A. {item.a}</p>
-            </MotionHoverCard>
+          <MotionItem key={item.q} className="border-t border-[#e5e0d8] pt-8">
+              <h2 className="font-serif text-xl font-normal text-[#1a1a1a]">{item.q}</h2>
+              <p className="mt-4 text-sm leading-7 text-[#5a5a5a]">{item.a}</p>
           </MotionItem>
         ))}
       </MotionStagger>

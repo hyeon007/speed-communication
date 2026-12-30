@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ConsultCtaButton } from '@/components/consult-cta-button';
-import { MotionHoverCard, MotionImageReveal, MotionItem, MotionSection, MotionStagger } from '@/components/motion-presets';
+import { MotionImageReveal, MotionItem, MotionSection, MotionStagger } from '@/components/motion-presets';
 import { SupportPromoNote } from '@/components/support-promo-note';
 import { appleDevices, galaxyDevices, type Device } from '@/lib/device-catalog';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: '기기 라인업',
-  description: 'iPhone과 Galaxy 최신 기종부터 통신사 전용 모델까지, 상담 가능한 기기를 확인하고 당일 조건을 문의하세요.',
+  description: '상담할 수 있는 아이폰과 갤럭시 목록입니다. 통신사 전용 모델도 있습니다.',
   path: '/devices',
 });
 
@@ -29,8 +29,7 @@ function DeviceSection({ id, title, items, sectionClassName, listClassName }: De
         delayChildren={0.12}
       >
         {items.map((device) => (
-          <MotionItem key={device.slug}>
-            <MotionHoverCard className="group border-t border-[#e5e0d8] pt-8">
+          <MotionItem key={device.slug} className="group border-t border-[#e5e0d8] pt-8">
               {device.imageUrl ? (
                 <MotionImageReveal className="relative aspect-[16/10] overflow-hidden border border-[#e5e0d8] bg-[#f5f3f0]">
                   <Image
@@ -46,36 +45,28 @@ function DeviceSection({ id, title, items, sectionClassName, listClassName }: De
                   <p className="text-xs leading-6 text-[#6b6b6b]">이미지 준비 중</p>
                 </div>
               )}
-              <p className="mt-5 text-xs tracking-[0.15em] uppercase text-[#9a6347]">{device.highlight}</p>
-              <h3 className="mt-2 font-serif text-2xl font-normal text-[#1a1a1a]">{device.name}</h3>
-              <p className="mt-4 text-sm leading-7 text-[#5a5a5a]">
-                {device.description ?? '색상과 용량, 개통 가능 여부를 확인한 뒤 고객님의 가입 조건에 맞춰 상담 안내드립니다.'}
-              </p>
-              {device.colors?.length || device.storageOptions?.length ? (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {[...(device.colors ?? []), ...(device.storageOptions ?? [])].map((option) => (
-                    <span key={option} className="rounded-full border border-[#e5e0d8] px-3 py-1 text-xs text-[#5a5a5a]">
-                      {option}
-                    </span>
-                  ))}
-                </div>
+              <h3 className="mt-5 font-serif text-2xl font-normal text-[#1a1a1a]">{device.name}</h3>
+              <p className="mt-2 text-sm leading-7 text-[#9a6347]">{device.highlight}</p>
+              {device.colors?.length ? (
+                <p className="mt-2 text-sm leading-7 text-[#5a5a5a]">색상 {device.colors.join(', ')}</p>
+              ) : null}
+              {device.storageOptions?.length ? (
+                <p className="text-sm leading-7 text-[#5a5a5a]">용량 {device.storageOptions.join(', ')}</p>
               ) : null}
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <ConsultCtaButton
                   interestDevice={device.name}
-                  className="inline-flex bg-[#9a6347] px-6 py-3 text-xs tracking-[0.15em] uppercase text-[#faf9f7] transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#7d4f38]"
+                  className="inline-flex bg-[#9a6347] px-5 py-3 text-sm text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38]"
                 >
-                  당일 조건 상담하기
+                  상담 신청
                 </ConsultCtaButton>
-                <Link href={`/devices/${device.slug}`} className="gallery-link text-xs tracking-[0.12em] uppercase text-[#5a5a5a]">
-                  기기 정보 보기
+                <Link href={`/devices/${device.slug}`} className="gallery-link py-2 text-sm text-[#5a5a5a]">
+                  자세히 보기
                 </Link>
               </div>
-            </MotionHoverCard>
           </MotionItem>
         ))}
       </MotionStagger>
-      <SupportPromoNote variant="card" className="mt-8" />
     </section>
   );
 }
@@ -84,12 +75,10 @@ export default function DevicesPage() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pb-24 pt-12 md:px-12 md:pt-16">
       <MotionSection className="max-w-3xl">
-        <p className="text-xs font-light tracking-[0.3em] uppercase text-[#9a6347]">DEVICE LINEUP</p>
-        <h1 className="mt-6 font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">기기 라인업</h1>
+        <h1 className="font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">기기 라인업</h1>
         <p className="mt-6 text-sm leading-7 text-[#5a5a5a]">
-          기기 정보는 확인된 내용으로 안내하고, 출고가·지원금·개통 조건은 고객님의 가입 상황을 확인한 뒤 당일 정책 기준으로 상담해 드립니다.
+          상담할 수 있는 아이폰과 갤럭시입니다. 여기 없는 기종도 상담 신청에 적어주시면 확인해 드립니다.
         </p>
-        <SupportPromoNote variant="banner" className="max-w-3xl" />
         <div className="mt-6 flex gap-6 text-sm text-[#9a6347] underline underline-offset-4 md:hidden">
           <a href="#iphone">iPhone 바로가기</a>
           <a href="#galaxy">Galaxy 바로가기</a>
@@ -100,6 +89,7 @@ export default function DevicesPage() {
         <DeviceSection id="iphone" title="Apple iPhone" items={appleDevices} sectionClassName="mt-0" listClassName="md:grid-cols-1" />
         <DeviceSection id="galaxy" title="Samsung Galaxy" items={galaxyDevices} sectionClassName="mt-0" listClassName="md:grid-cols-1" />
       </div>
+      <SupportPromoNote className="mt-16" />
     </main>
   );
 }

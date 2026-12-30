@@ -160,7 +160,7 @@ export function ConsultForm({ defaultInterestDevice = '', layout }: ConsultFormP
       <div className={isModal ? 'min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-6' : 'space-y-5'}>
         {isModal ? (
           <p className="text-sm leading-7 text-[#5a5a5a]">
-            접수 확인 후 24시간 내 연락드립니다. 가격·지원금은 가입 조건을 확인한 뒤 당일 기준으로 안내드립니다.
+            24시간 안에 연락드립니다. 가격과 지원금은 가입 조건을 여쭤본 뒤 그날 기준으로 알려드립니다.
           </p>
         ) : null}
 
@@ -223,7 +223,7 @@ export function ConsultForm({ defaultInterestDevice = '', layout }: ConsultFormP
           disabled={isSubmitting}
           className="w-full bg-[#9a6347] px-5 py-4 text-sm text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38] disabled:cursor-wait disabled:opacity-70"
         >
-          {isSubmitting ? '접수 중...' : '상담 신청 접수하기'}
+          {isSubmitting ? '접수 중...' : '상담 신청하기'}
         </button>
         <p className="mt-3 text-xs leading-5 text-[#6b6b6b]">
           남겨주신 정보는 상담 연락에만 사용합니다.{' '}

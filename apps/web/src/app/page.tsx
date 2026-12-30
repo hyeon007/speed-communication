@@ -1,6 +1,7 @@
 import { ConsultCtaButton } from '@/components/consult-cta-button';
 import { HeroShowcase } from '@/components/hero-showcase';
-import { MotionHoverCard, MotionItem, MotionSection, MotionStagger } from '@/components/motion-presets';
+import { MotionItem, MotionSection, MotionStagger } from '@/components/motion-presets';
+import { SupportPromoNote } from '@/components/support-promo-note';
 import { pageMetadata } from '@/lib/seo';
 import { contactPhoneHref, siteConfig } from '@/lib/site-config';
 
@@ -8,7 +9,7 @@ export const metadata = {
   ...pageMetadata({
     title: '휴대폰 상담',
     description:
-      '온라인 결제 없이 상담으로 진행하는 휴대폰 개통 상담. 기기 추천, 요금제 비교, 가족결합까지 사용 패턴에 맞춰 안내해드립니다.',
+      '아이폰과 갤럭시 개통 상담. 연락처를 남기면 24시간 안에 연락드려 기기, 요금제, 가족결합 할인을 설명해 드립니다.',
     path: '/',
   }),
   title: { absolute: `${siteConfig.name} | 휴대폰 개통 상담` },
@@ -22,43 +23,39 @@ export default function Home() {
 
         <MotionStagger className="mt-24 grid gap-8 md:mt-32 md:grid-cols-3 md:gap-12" delayChildren={0.15}>
           {[
-            { title: '기기 추천', desc: '사용 패턴에 맞춘 모델·용량·색상 추천' },
-            { title: '요금 최적화', desc: '사용 패턴에 맞춘 요금제 비교·제안' },
-            { title: '빠른 연결', desc: '접수 확인 후 24시간 내 후속 연락 진행' },
+            { title: '기기 고르기', desc: '예산과 자주 쓰는 기능을 듣고 맞는 기종과 용량을 골라 드립니다.' },
+            { title: '요금제 비교', desc: 'SKT, KT, LG U+, 알뜰폰 중에서 데이터 사용량에 맞는 요금제를 찾아 드립니다.' },
+            { title: '가족결합 확인', desc: '가족 회선과 묶어서 할인을 받을 수 있는지 함께 봐 드립니다.' },
           ].map((item) => (
-            <MotionItem key={item.title}>
-              <MotionHoverCard className="group border-t border-[#e5e0d8] pt-8 transition-shadow duration-500 hover:shadow-[0_12px_28px_rgba(26,26,26,0.05)]">
+            <MotionItem key={item.title} className="border-t border-[#e5e0d8] pt-8">
                 <h2 className="font-serif text-2xl font-normal text-[#1a1a1a]">{item.title}</h2>
                 <p className="mt-4 text-sm leading-7 text-[#5a5a5a]">{item.desc}</p>
-              </MotionHoverCard>
             </MotionItem>
           ))}
         </MotionStagger>
 
         <MotionSection className="mt-24 border-t border-[#e5e0d8] pt-16 md:mt-32 md:pt-24" delay={0.1}>
           <div className="max-w-2xl">
-            <p className="text-xs tracking-[0.3em] uppercase text-[#9a6347]">상담 신청 접수</p>
-            <h2 className="mt-6 font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-4xl">
-              지금 바로 상담 신청을 접수해보세요
+            <h2 className="font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-4xl">
+              마음에 둔 기기가 없어도 괜찮습니다
             </h2>
             <p className="mt-6 text-sm leading-7 text-[#5a5a5a]">
-              온라인 결제 없이 간단히 접수하면, 내부 확인 후 조건 비교부터 개통 방향까지 순차적으로 안내해드립니다.
+              관심 기기 칸에 ‘미정’이라고 적어주세요. 연락 가능한 시간을 남겨주시면 그 시간을 참고해 연락드립니다.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <ConsultCtaButton
-                className="text-xs tracking-[0.15em] uppercase text-[#faf9f7] bg-[#9a6347] px-8 py-4 transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#7d4f38]"
-              >
-                상담 신청 접수하기
+              <ConsultCtaButton className="inline-flex bg-[#9a6347] px-7 py-3.5 text-sm text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38]">
+                상담 신청하기
               </ConsultCtaButton>
               {siteConfig.contactPhone ? (
                 <a
                   href={contactPhoneHref}
-                  className="gallery-link text-xs tracking-[0.15em] uppercase text-[#5a5a5a] px-8 py-4 transition-colors duration-500 hover:text-[#1a1a1a]"
+                  className="gallery-link px-8 py-3.5 text-sm text-[#5a5a5a] transition-colors duration-500 hover:text-[#1a1a1a]"
                 >
                   전화 문의 {siteConfig.contactPhone}
                 </a>
               ) : null}
             </div>
+            <SupportPromoNote className="mt-8" />
           </div>
         </MotionSection>
       </main>

@@ -197,7 +197,7 @@ export function ConsultModal({
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#e5e0d8] px-6 py-4">
               <h2 id="consult-modal-title" className="font-serif text-xl font-normal text-[#1a1a1a]">
-                상담 신청 접수
+                상담 신청
               </h2>
               <button
                 type="button"

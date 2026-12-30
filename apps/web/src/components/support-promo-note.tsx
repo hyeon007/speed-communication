@@ -1,31 +1,7 @@
-type SupportPromoNoteProps = {
-  variant: 'banner' | 'card';
-  className?: string;
-};
-
-export function SupportPromoNote({ variant, className = '' }: SupportPromoNoteProps) {
-  if (variant === 'banner') {
-    return (
-      <div className={`mt-4 border border-[#e5e0d8] bg-[#f7f4ef] px-4 py-3 ${className}`.trim()}>
-        <p className="text-xs leading-6 text-[#5a5a5a]">
-          <span className="font-medium text-[#1a1a1a]">당일 정책 맞춤 상담</span>
-          <span className="ml-2 text-[#6b6b6b]">
-            기기와 가입 조건을 확인한 뒤 현재 기준으로 안내드립니다.
-          </span>
-        </p>
-      </div>
-    );
-  }
-
+export function SupportPromoNote({ className = '' }: { className?: string }) {
   return (
-    <div className={`mt-4 border-t border-[#e5e0d8] pt-4 ${className}`.trim()}>
-      <p className="text-xs leading-6 text-[#5a5a5a]">
-        <span className="text-[#9a6347]">상담 안내</span>
-        <span className="ml-2">기기와 가입 조건을 확인한 뒤 맞춤 안내드립니다.</span>
-      </p>
-      <p className="mt-1 text-xs leading-5 text-[#6b6b6b]">
-        *가격·지원금·개통 조건은 기기, 요금제, 통신사, 가입 유형과 시점에 따라 달라질 수 있습니다.
-      </p>
-    </div>
+    <p className={`text-xs leading-6 text-[#6b6b6b] ${className}`.trim()}>
+      가격과 지원금, 개통 조건은 기기와 요금제, 통신사, 가입 유형에 따라 다르고 날마다 바뀔 수 있습니다.
+    </p>
   );
 }

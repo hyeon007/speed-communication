@@ -7,7 +7,6 @@ export type Device = {
   description?: string;
   colors?: string[];
   storageOptions?: string[];
-  highlights?: string[];
 };
 
 type StaticDevice = Omit<Device, 'slug'>;
@@ -30,19 +29,19 @@ function withSlugs(devices: StaticDevice[]): Device[] {
 export const appleDevices: Device[] = withSlugs([
   {
     name: 'iPhone 18 Pro',
-    highlight: '최신 프로 성능·카메라 라인',
+    highlight: '최신 프로 모델',
     imageUrl: '/images/devices/iphone-18-pro.jpg',
     sourcePage: 'https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/',
   },
   {
     name: 'iPhone 18 Pro Max',
-    highlight: '최상위 대화면 프로 라인',
+    highlight: '화면이 더 큰 프로 모델',
     imageUrl: '/images/devices/iphone-18-pro.jpg',
     sourcePage: 'https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/',
   },
   {
     name: 'iPhone Duo',
-    highlight: '애플 첫 폴더블',
+    highlight: '애플의 첫 접는 폰',
     imageUrl: '/images/devices/iphone-duo.jpg',
     sourcePage: 'https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/',
     colors: ['스타 화이트', '나이트 스카이'],
@@ -50,31 +49,31 @@ export const appleDevices: Device[] = withSlugs([
   },
   {
     name: 'iPhone 17 Pro',
-    highlight: '직전 세대 프로 라인',
+    highlight: '17 시리즈 프로 모델',
     imageUrl: '/images/devices/iphone-17-pro.png',
     sourcePage: 'https://www.apple.com/kr/iphone-17-pro/',
   },
   {
     name: 'iPhone 17 Pro Max',
-    highlight: '직전 세대 대화면 프로 라인',
+    highlight: '17 시리즈 프로 중 화면이 더 큰 모델',
     imageUrl: '/images/devices/iphone-17-pro.png',
     sourcePage: 'https://www.apple.com/kr/iphone-17-pro/',
   },
   {
     name: 'iPhone 17',
-    highlight: '기본형 밸런스 모델',
+    highlight: '기본 모델',
     imageUrl: '/images/devices/iphone-17.png',
     sourcePage: 'https://www.apple.com/kr/iphone-17/',
   },
   {
     name: 'iPhone Air',
-    highlight: '경량·슬림 지향 라인',
+    highlight: '얇고 가벼운 모델',
     imageUrl: '/images/devices/iphone-air.jpg',
     sourcePage: 'https://www.apple.com/newsroom/2025/09/introducing-iphone-air-a-powerful-new-iphone-with-a-breakthrough-design/',
   },
   {
     name: 'iPhone 17e',
-    highlight: '실속형 라인업',
+    highlight: '가격을 낮춘 모델',
     imageUrl: '/images/devices/iphone-17e.jpg',
     sourcePage: 'https://www.apple.com/newsroom/2026/03/apple-introduces-iphone-17e/',
     storageOptions: ['256GB', '512GB'],
@@ -87,43 +86,43 @@ const FOLD8_SOURCE =
 export const galaxyDevices: Device[] = withSlugs([
   {
     name: 'Galaxy Z Fold8 Ultra',
-    highlight: '최신 대화면 폴더블',
+    highlight: '폴드 시리즈 최상위 모델',
     imageUrl: '/images/devices/galaxy-z-fold8-ultra.jpg',
     sourcePage: FOLD8_SOURCE,
   },
   {
     name: 'Galaxy Z Fold8',
-    highlight: '최신 폴더블 멀티태스킹',
+    highlight: '옆으로 펼치는 폴더블',
     imageUrl: '/images/devices/galaxy-z-fold8.jpg',
     sourcePage: FOLD8_SOURCE,
   },
   {
     name: 'Galaxy Z Flip8',
-    highlight: '최신 컴팩트 폴더블',
+    highlight: '반으로 접는 폴더블',
     imageUrl: '/images/devices/galaxy-z-flip8.jpg',
     sourcePage: FOLD8_SOURCE,
   },
   {
     name: 'Galaxy S26 Ultra',
-    highlight: '울트라 플래그십',
+    highlight: 'S26 시리즈 최상위 모델',
     imageUrl: '/images/devices/galaxy-s26-ultra.jpg',
     sourcePage: 'https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet',
   },
   {
     name: 'Galaxy S26+',
-    highlight: '대화면 플래그십',
+    highlight: 'S26보다 화면이 큰 모델',
     imageUrl: '/images/devices/galaxy-s26-plus.jpg',
     sourcePage: 'https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet',
   },
   {
     name: 'Galaxy S26',
-    highlight: '기본형 플래그십',
+    highlight: 'S26 시리즈 기본 모델',
     imageUrl: '/images/devices/galaxy-s26.jpg',
     sourcePage: 'https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet',
   },
   {
     name: 'Galaxy S26 FE',
-    highlight: '플래그십 실속형',
+    highlight: 'S26 시리즈 중 가격을 낮춘 모델',
     imageUrl: '/images/devices/galaxy-s26-fe.jpg',
     sourcePage:
       'https://news.samsung.com/global/samsung-galaxy-s26-fe-delivering-the-latest-flagship-experience-focused-on-what-matters-most',
@@ -132,19 +131,19 @@ export const galaxyDevices: Device[] = withSlugs([
   },
   {
     name: 'Galaxy Z Flip7 FE',
-    highlight: '실속형 폴더블',
+    highlight: '가격을 낮춘 플립',
     imageUrl: '/images/devices/galaxy-z-flip7-fe.jpg',
     sourcePage: 'https://www.samsung.com/sec/smartphones/galaxy-z-flip7-fe/',
   },
   {
     name: 'Galaxy Z TriFold',
-    highlight: '트라이폴드 폼팩터',
+    highlight: '두 번 접는 폴더블',
     imageUrl: '/images/devices/galaxy-z-trifold.jpg',
     sourcePage: 'https://news.samsung.com/us/samsung-introducing-galaxy-z-trifold-shape-whats-next-mobile-innovation',
   },
   {
     name: 'Galaxy A37',
-    highlight: '보급형 · 통신 3사 공통',
+    highlight: '보급형, 통신 3사 모두 판매',
     imageUrl: '/images/devices/galaxy-a37.jpg',
     sourcePage:
       'https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-a37-5g-%EA%B5%AD%EB%82%B4-%EC%B6%9C%EC%8B%9C',
@@ -153,20 +152,20 @@ export const galaxyDevices: Device[] = withSlugs([
   },
   {
     name: 'Galaxy Quantum7',
-    highlight: '준플래그십 · SKT 전용',
+    highlight: '중급형, SKT 전용',
     imageUrl: '/images/devices/galaxy-quantum7.jpg',
     sourcePage: 'https://news.sktelecom.com/229704',
     colors: ['어썸 그레이', '아이스블루', '라일락'],
   },
   {
     name: 'Galaxy Wide9',
-    highlight: '보급형 · SKT 전용',
+    highlight: '보급형, SKT 전용',
     imageUrl: '/images/devices/galaxy-wide9.jpg',
     sourcePage: 'https://news.sktelecom.com/227414',
   },
   {
     name: 'Galaxy Jump5',
-    highlight: '보급형 · KT 전용 (Galaxy A27 기반)',
+    highlight: '보급형, KT 전용 (Galaxy A27과 같은 기기)',
     // KT sells the Galaxy A27 5G under this name; image is Samsung's A27 5G press render.
     imageUrl: '/images/devices/galaxy-jump5.jpg',
     sourcePage: '#',
@@ -174,7 +173,7 @@ export const galaxyDevices: Device[] = withSlugs([
   },
   {
     name: 'Galaxy Buddy5',
-    highlight: '보급형 · LG U+ 전용 (Galaxy A17 기반)',
+    highlight: '보급형, LG U+ 전용 (Galaxy A17과 같은 기기)',
     // LG U+ sells the Galaxy A17 5G under this name; image is Samsung's A17 5G press render.
     imageUrl: '/images/devices/galaxy-buddy5.jpg',
     sourcePage: '#',

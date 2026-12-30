@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { type ReactNode } from 'react';
 
 type MotionSectionProps = {
@@ -21,12 +21,6 @@ type MotionItemProps = {
   className?: string;
 };
 
-type MotionHoverCardProps = {
-  children: ReactNode;
-  className?: string;
-  hoverY?: number;
-};
-
 type MotionImageRevealProps = {
   children: ReactNode;
   className?: string;
@@ -36,12 +30,6 @@ type MotionImageRevealProps = {
 const easeOut = [0.25, 0.46, 0.45, 0.94] as const;
 
 export function MotionSection({ children, className, delay = 0 }: MotionSectionProps) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <section className={className}>{children}</section>;
-  }
-
   return (
     <motion.section
       className={className}
@@ -61,12 +49,6 @@ export function MotionStagger({
   delayChildren = 0,
   stagger = 0.08,
 }: MotionStaggerProps) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={className}
@@ -89,12 +71,6 @@ export function MotionStagger({
 }
 
 export function MotionItem({ children, className }: MotionItemProps) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={className}
@@ -115,32 +91,7 @@ export function MotionItem({ children, className }: MotionItemProps) {
   );
 }
 
-export function MotionHoverCard({ children, className, hoverY = -4 }: MotionHoverCardProps) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      className={className}
-      whileHover={{ y: hoverY }}
-      whileTap={{ scale: 0.995 }}
-      transition={{ duration: 0.35, ease: easeOut }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 export function MotionImageReveal({ children, className, delay = 0 }: MotionImageRevealProps) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={className}

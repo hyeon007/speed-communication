@@ -1,5 +1,6 @@
 'use client';
 
+import { MotionConfig } from 'framer-motion';
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { ConsultModal } from '@/components/consult-modal';
 
@@ -37,13 +38,17 @@ export function ConsultModalProvider({ children }: { children: ReactNode }) {
 
   return (
     <ConsultModalContext.Provider value={value}>
-      {children}
-      <ConsultModal
-        isOpen={isConsultModalOpen}
-        onCloseAction={closeConsultModal}
-        openCount={openCount}
-        defaultInterestDevice={defaultInterestDevice}
-      />
+      {/* Drops movement for reduced-motion visitors but still fades content in. Branching on the
+          setting per component left the server-rendered opacity: 0 in place, so text never appeared. */}
+      <MotionConfig reducedMotion="user">
+        {children}
+        <ConsultModal
+          isOpen={isConsultModalOpen}
+          onCloseAction={closeConsultModal}
+          openCount={openCount}
+          defaultInterestDevice={defaultInterestDevice}
+        />
+      </MotionConfig>
     </ConsultModalContext.Provider>
   );
 }
