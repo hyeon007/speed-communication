@@ -13,7 +13,7 @@ export default function ConsultPage() {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-6 pb-24 pt-12 md:px-12 md:pt-16">
       <MotionSection>
         <h1 className="font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-4xl">상담 신청</h1>
-        <p className="mt-6 text-sm leading-7 text-[#5a5a5a]">
+        <p className="mt-6 text-base leading-7 text-[#5a5a5a]">
           24시간 안에 연락드립니다. 가격과 지원금은 가입 조건을 여쭤본 뒤 그날 기준으로 알려드립니다.
         </p>
       </MotionSection>

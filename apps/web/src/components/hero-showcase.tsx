@@ -35,10 +35,10 @@ export function HeroShowcase() {
         transition={{ duration: 1, delay: 0.4 }}
         className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4"
       >
-        <ConsultCtaButton className="inline-flex bg-[#9a6347] px-7 py-3.5 text-sm text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38]">
+        <ConsultCtaButton className="inline-flex bg-[#9a6347] px-7 py-3.5 text-base text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38]">
           상담 신청하기
         </ConsultCtaButton>
-        <Link href="/devices" className="py-3 text-sm text-[#5a5a5a] underline decoration-[#9a6347] underline-offset-4 hover:text-[#1a1a1a]">
+        <Link href="/devices" className="py-3 text-base text-[#5a5a5a] underline decoration-[#9a6347] underline-offset-4 hover:text-[#1a1a1a]">
           기기 먼저 둘러보기
         </Link>
       </motion.div>

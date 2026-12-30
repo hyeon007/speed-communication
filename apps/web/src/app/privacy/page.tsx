@@ -13,11 +13,11 @@ export default function PrivacyPage() {
       <MotionSection>
         <header>
           <h1 className="font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">개인정보 처리방침</h1>
-          <p className="mt-6 text-sm leading-7 text-[#5a5a5a]">시행일: 2026-10-27</p>
+          <p className="mt-6 text-base leading-7 text-[#5a5a5a]">시행일: 2026-10-27</p>
         </header>
       </MotionSection>
 
-      <MotionStagger className="mt-24 border-t border-[#e5e0d8] pt-8 text-sm leading-7 text-[#5a5a5a]" delayChildren={0.08}>
+      <MotionStagger className="mt-24 border-t border-[#e5e0d8] pt-8 text-base leading-7 text-[#5a5a5a]" delayChildren={0.08}>
         <MotionItem>
           <p>
             본 서비스는 상담 신청 처리 및 고객 문의 대응을 위해 이름, 연락처, 관심 기기, 상담 유형, 희망 통신사,

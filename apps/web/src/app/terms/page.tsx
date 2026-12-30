@@ -13,11 +13,11 @@ export default function TermsPage() {
       <MotionSection>
         <header>
           <h1 className="font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">이용약관</h1>
-          <p className="mt-6 text-sm leading-7 text-[#5a5a5a]">시행일: 2026-04-01</p>
+          <p className="mt-6 text-base leading-7 text-[#5a5a5a]">시행일: 2026-04-01</p>
         </header>
       </MotionSection>
 
-      <MotionStagger className="mt-24 border-t border-[#e5e0d8] pt-8 text-sm leading-7 text-[#5a5a5a]" delayChildren={0.08}>
+      <MotionStagger className="mt-24 border-t border-[#e5e0d8] pt-8 text-base leading-7 text-[#5a5a5a]" delayChildren={0.08}>
         <MotionItem>
           <p>
             본 사이트는 휴대폰 상담 안내를 위한 정보 제공 플랫폼이며, 온라인 결제 및 개통 확정 기능은 제공하지

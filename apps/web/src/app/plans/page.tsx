@@ -34,7 +34,7 @@ export default function PlansPage() {
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pb-24 pt-12 md:px-12 md:pt-16">
       <MotionSection className="max-w-3xl">
         <h1 className="font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-5xl">요금제 상담</h1>
-        <p className="mt-6 text-sm leading-7 text-[#5a5a5a]">
+        <p className="mt-6 text-base leading-7 text-[#5a5a5a]">
           요금제는 통신사마다 다르고 자주 바뀝니다. 한 달 데이터 사용량과 가족결합 여부, 남은 약정을 알려주시면 SKT, KT,
           LG U+, 알뜰폰 요금제를 비교해 드립니다.
         </p>
@@ -44,8 +44,8 @@ export default function PlansPage() {
         {plans.map((plan) => (
           <MotionItem key={plan.name} className="border-t border-[#e5e0d8] pt-8">
               <h2 className="font-serif text-2xl font-normal text-[#1a1a1a]">{plan.name}</h2>
-              <p className="mt-4 text-sm leading-7 text-[#9a6347]">{plan.summary}</p>
-              <ul className="mt-6 list-disc space-y-2 pl-4 text-sm leading-7 text-[#5a5a5a]">
+              <p className="mt-4 text-base leading-7 text-[#9a6347]">{plan.summary}</p>
+              <ul className="mt-6 list-disc space-y-2 pl-4 text-base leading-7 text-[#5a5a5a]">
                 {plan.features.map((feature) => (
                   <li key={feature}>{feature}</li>
                 ))}
@@ -55,7 +55,7 @@ export default function PlansPage() {
       </MotionStagger>
 
       <MotionSection className="mt-24" delay={0.1}>
-        <ConsultCtaButton className="inline-flex bg-[#9a6347] px-7 py-3.5 text-sm text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38]">
+        <ConsultCtaButton className="inline-flex bg-[#9a6347] px-7 py-3.5 text-base text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38]">
           요금제 상담 신청하기
         </ConsultCtaButton>
         <SupportPromoNote className="mt-6 max-w-3xl" />

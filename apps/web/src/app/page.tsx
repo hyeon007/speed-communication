@@ -29,7 +29,7 @@ export default function Home() {
           ].map((item) => (
             <MotionItem key={item.title} className="border-t border-[#e5e0d8] pt-8">
                 <h2 className="font-serif text-2xl font-normal text-[#1a1a1a]">{item.title}</h2>
-                <p className="mt-4 text-sm leading-7 text-[#5a5a5a]">{item.desc}</p>
+                <p className="mt-4 text-base leading-7 text-[#5a5a5a]">{item.desc}</p>
             </MotionItem>
           ))}
         </MotionStagger>
@@ -39,17 +39,17 @@ export default function Home() {
             <h2 className="font-serif text-3xl font-normal leading-tight text-[#1a1a1a] md:text-4xl">
               마음에 둔 기기가 없어도 괜찮습니다
             </h2>
-            <p className="mt-6 text-sm leading-7 text-[#5a5a5a]">
+            <p className="mt-6 text-base leading-7 text-[#5a5a5a]">
               관심 기기 칸에 ‘미정’이라고 적어주세요. 연락 가능한 시간을 남겨주시면 그 시간을 참고해 연락드립니다.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <ConsultCtaButton className="inline-flex bg-[#9a6347] px-7 py-3.5 text-sm text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38]">
+              <ConsultCtaButton className="inline-flex bg-[#9a6347] px-7 py-3.5 text-base text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38]">
                 상담 신청하기
               </ConsultCtaButton>
               {siteConfig.contactPhone ? (
                 <a
                   href={contactPhoneHref}
-                  className="gallery-link px-8 py-3.5 text-sm text-[#5a5a5a] transition-colors duration-500 hover:text-[#1a1a1a]"
+                  className="gallery-link px-8 py-3.5 text-base text-[#5a5a5a] transition-colors duration-500 hover:text-[#1a1a1a]"
                 >
                   전화 문의 {siteConfig.contactPhone}
                 </a>

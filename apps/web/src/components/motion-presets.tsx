@@ -21,12 +21,6 @@ type MotionItemProps = {
   className?: string;
 };
 
-type MotionImageRevealProps = {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-};
-
 const easeOut = [0.25, 0.46, 0.45, 0.94] as const;
 
 export function MotionSection({ children, className, delay = 0 }: MotionSectionProps) {
@@ -85,20 +79,6 @@ export function MotionItem({ children, className }: MotionItemProps) {
           },
         },
       }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export function MotionImageReveal({ children, className, delay = 0 }: MotionImageRevealProps) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, clipPath: 'inset(6% 0% 6% 0%)' }}
-      whileInView={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
-      viewport={{ once: true, margin: '-10% 0px' }}
-      transition={{ duration: 0.75, delay, ease: easeOut }}
     >
       {children}
     </motion.div>

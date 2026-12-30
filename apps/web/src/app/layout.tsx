@@ -48,7 +48,7 @@ export default function RootLayout({
           <SiteHeader />
           {children}
         </ConsultModalProvider>
-        <footer className="mx-auto mt-auto w-full max-w-6xl px-6 pb-12 pt-8 text-xs text-[#6b6b6b] md:px-12">
+        <footer className="mx-auto mt-auto w-full max-w-6xl px-6 pb-12 pt-8 text-sm text-[#6b6b6b] md:px-12">
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#e5e0d8] pt-6">
             <p className="font-light">© {new Date().getFullYear()} {siteConfig.name}</p>
             <div className="flex flex-wrap items-center gap-6">

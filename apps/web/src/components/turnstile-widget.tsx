@@ -125,7 +125,7 @@ export function TurnstileWidget({ onTokenChange, resetKey, className }: Turnstil
     <div className={className}>
       <div ref={containerRef} />
       {hasFailed ? (
-        <p role="alert" className="mt-2 text-xs leading-5 text-rose-700">
+        <p role="alert" className="mt-2 text-sm leading-5 text-rose-700">
           자동 입력 방지 확인을 불러오지 못했습니다. 인터넷 연결이나 광고 차단 설정을 확인해주세요.{' '}
           <button
             type="button"

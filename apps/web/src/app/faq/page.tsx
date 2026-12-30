@@ -47,7 +47,7 @@ export default function FaqPage() {
         {faqs.map((item) => (
           <MotionItem key={item.q} className="border-t border-[#e5e0d8] pt-8">
               <h2 className="font-serif text-xl font-normal text-[#1a1a1a]">{item.q}</h2>
-              <p className="mt-4 text-sm leading-7 text-[#5a5a5a]">{item.a}</p>
+              <p className="mt-4 text-base leading-7 text-[#5a5a5a]">{item.a}</p>
           </MotionItem>
         ))}
       </MotionStagger>

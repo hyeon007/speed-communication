@@ -109,12 +109,12 @@ export function ConsultForm({ defaultInterestDevice = '', layout }: ConsultFormP
   function renderField(field: LeadFormField, label: string, control: ReactNode) {
     return (
       <div>
-        <label htmlFor={`${idPrefix}-${field}`} className="block text-sm text-[#5a5a5a]">
+        <label htmlFor={`${idPrefix}-${field}`} className="block text-base text-[#5a5a5a]">
           {label}
         </label>
         {control}
         {errors[field] ? (
-          <p id={`${idPrefix}-${field}-error`} className="mt-2 text-xs leading-5 text-rose-700">
+          <p id={`${idPrefix}-${field}-error`} className="mt-2 text-sm leading-5 text-rose-700">
             {errors[field]}
           </p>
         ) : null}
@@ -131,7 +131,7 @@ export function ConsultForm({ defaultInterestDevice = '', layout }: ConsultFormP
         className={`outline-none ${isModal ? 'px-6 py-10' : 'mt-12 border-t border-[#e5e0d8] pt-10'}`}
       >
         <p className="font-serif text-2xl text-[#1a1a1a]">{receivedMessage}</p>
-        <p className="mt-4 text-sm leading-7 text-[#5a5a5a]">
+        <p className="mt-4 text-base leading-7 text-[#5a5a5a]">
           남겨주신 연락 가능 시간을 참고해 24시간 내 연락드리겠습니다.
         </p>
       </div>
@@ -159,7 +159,7 @@ export function ConsultForm({ defaultInterestDevice = '', layout }: ConsultFormP
 
       <div className={isModal ? 'min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-6' : 'space-y-5'}>
         {isModal ? (
-          <p className="text-sm leading-7 text-[#5a5a5a]">
+          <p className="text-base leading-7 text-[#5a5a5a]">
             24시간 안에 연락드립니다. 가격과 지원금은 가입 조건을 여쭤본 뒤 그날 기준으로 알려드립니다.
           </p>
         ) : null}
@@ -214,18 +214,18 @@ export function ConsultForm({ defaultInterestDevice = '', layout }: ConsultFormP
 
       <div className={isModal ? 'border-t border-[#e5e0d8] px-6 py-4' : 'mt-8'}>
         {errorMessage ? (
-          <p role="alert" className="mb-4 rounded-xl border border-rose-400/40 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          <p role="alert" className="mb-4 rounded-xl border border-rose-400/40 bg-rose-50 px-4 py-3 text-base text-rose-700">
             {errorMessage}
           </p>
         ) : null}
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-[#9a6347] px-5 py-4 text-sm text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38] disabled:cursor-wait disabled:opacity-70"
+          className="w-full bg-[#9a6347] px-5 py-4 text-base text-[#faf9f7] transition-colors duration-300 hover:bg-[#7d4f38] disabled:cursor-wait disabled:opacity-70"
         >
           {isSubmitting ? '접수 중...' : '상담 신청하기'}
         </button>
-        <p className="mt-3 text-xs leading-5 text-[#6b6b6b]">
+        <p className="mt-3 text-sm leading-5 text-[#6b6b6b]">
           남겨주신 정보는 상담 연락에만 사용합니다.{' '}
           <Link href="/privacy" target="_blank" className="underline underline-offset-2">
             개인정보처리방침 보기

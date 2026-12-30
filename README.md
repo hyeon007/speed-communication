@@ -32,6 +32,10 @@ npm run preview    # Cloudflare 런타임으로 실행 (.dev.vars 필요, .dev.v
 - 추가·삭제: `apps/web/src/lib/device-catalog.ts`의 `appleDevices` / `galaxyDevices` 배열을 수정합니다.
   `main`에 반영되면 자동 배포됩니다.
 - 이미지: `apps/web/public/images/devices/`에 넣고 `imageUrl`에 경로를 적습니다. 없으면 "이미지 준비 중"으로 표시됩니다.
+- 사양: 각 기기의 `specs`에 제조사·통신사가 공개한 값만 적습니다. 확인하지 못한 값은 빼면 비교 화면에 "상담 때 확인"으로 나옵니다.
+  상세 페이지, 목록, 비교 페이지(`/compare?a=...&b=...`)가 모두 이 값을 씁니다.
+- 분류: `kinds`에 `fold`(접는 폰), `budget`(실속형)을 적으면 목록의 종류별 보기에 나옵니다.
+- 여러 기종이 함께 나온 사진은 `imageNote`에 어느 쪽이 그 기종인지 적습니다.
 - 공식 링크가 없는 모델은 `sourcePage: '#'`로 두면 링크가 숨겨집니다.
 
 ### 신규 기기 자동 확인 (반자동)
